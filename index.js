@@ -10,6 +10,11 @@ const port = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
+// Test route
+app.get("/", (req, res) => {
+  res.send({ message: "FinEase Server is running!" });
+});
+
 const uri = process.env.URI;
 
 const client = new MongoClient(uri, {
@@ -24,8 +29,6 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    await client.connect();
-
     const db = client.db("FinEaseDB");
     const transactionsCollection = db.collection("transactions");
 
